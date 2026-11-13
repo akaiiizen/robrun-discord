@@ -30,6 +30,7 @@ MONTHS = (
 )
 DATE_RE = re.compile(rf"\b\d{{1,2}}(?:er)?\s+(?:{MONTHS})\s+\d{{4}}", re.I)
 TAGS = {"patch", "annonce", "mise à jour", "mise a jour", "update", "news"}
+EMOJIS = {"patch": "🛠️", "annonce": "📢", "mise à jour": "🔄", "mise a jour": "🔄"}
 COLORS = {"patch": 0xE67E22, "annonce": 0x3498DB, "mise à jour": 0x2ECC71}
 SKIP_TAGS = {"script", "style", "svg", "button", "noscript", "picture", "video", "iframe"}
 
@@ -58,11 +59,11 @@ def to_md(node, base):
     inner = "".join(to_md(c, base) for c in node.children)
     if name in ("h3", "h4", "h5", "h6"):
         t = inner.strip()
-        return f"\n\n**{t}**\n" if t else ""
+        return f"\n\n🔹 **{t}**\n" if t else ""
     if name == "p":
         return inner.strip() + "\n\n" if inner.strip() else ""
     if name == "li":
-        return "• " + inner.strip() + "\n"
+        return "🔸 " + inner.strip() + "\n"
     if name in ("ul", "ol"):
         return "\n" + inner.strip() + "\n\n"
     if name in ("strong", "b"):
@@ -168,9 +169,10 @@ def build_embed(e):
         cut = desc[:limit]
         cut = cut[: max(cut.rfind("\n\n"), limit // 2)]
         desc = cut.rstrip() + f"\n\n… [Lire la suite]({e['url']})"
+    emoji = EMOJIS.get(e["tag"], "📰")
     footer = " · ".join(x for x in (e["tag"].capitalize(), e["date"], "robrun.info") if x)
     embed = {
-        "title": e["title"][:256],
+        "title": f"{emoji} {e['title']}"[:256],
         "url": e["url"],
         "description": desc,
         "color": COLORS.get(e["tag"], 0x95A5A6),
