@@ -212,7 +212,7 @@ def main():
     else:
         r = requests.get(URL, headers={"User-Agent": USER_AGENT}, timeout=30)
         r.raise_for_status()
-        html = r.text
+        html = r.content.decode("utf-8", errors="replace")  # le site n'annonce pas son encodage : on force UTF-8
 
     entries = find_entries(BeautifulSoup(html, "html.parser"))
     if not entries:
