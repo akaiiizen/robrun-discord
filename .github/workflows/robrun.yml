@@ -2,7 +2,7 @@ name: ROB RUN vers Discord
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # toutes les 30 minutes
+        - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       backfill:
